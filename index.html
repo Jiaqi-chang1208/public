@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 輔助華語備課系統｜智慧教學工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: rgba(255, 255, 255, 0.08);
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-soft: #eef2ff;
+            --accent: #0d9488;
+            --accent-soft: #f0fdfa;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 16px;
+            --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* 側邊導覽列 */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #6366f1, #14b8a6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+        }
+
+        .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+        .brand span { font-size: 11px; color: #94a3b8; display: block; }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 12px 6px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 14px;
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 500;
+            text-align: left;
+            transition: all 0.2s ease;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn:hover { background: var(--sidebar-hover); color: #ffffff; }
+        .nav-btn.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(20, 184, 166, 0.15));
+            color: #ffffff;
+            box-shadow: inset 3px 0 0 #818cf8;
+        }
+        .nav-btn .left { display: flex; align-items: center; gap: 10px; }
+
+        .pill { font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: 600; }
+        .pill-gold { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .pill-teal { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* 主內容區 */
+        .main {
+            flex: 1;
+            padding: 28px 36px;
+            max-width: 1120px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #312e81 0%, #4f46e5 55%, #0d9488 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 18px 35px -12px rgba(79, 70, 229, 0.35);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+        .hero p { font-size: 14px; color: rgba(255, 255, 255, 0.88); max-width: 560px; }
+
+        .hero-btn {
+            background: #ffffff;
+            color: #312e81;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 1;
+        }
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.18); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 16px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-card strong { font-size: 18px; display: block; line-height: 1.2; }
+        .stat-card span { font-size: 12px; color: var(--text-muted); }
+
+        .tool-panel {
+            display: none;
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 28px 32px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.25s ease;
+        }
+        .tool-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tool-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .tool-tag {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 99px;
+            margin-bottom: 8px;
+        }
+        .tag-core { background: var(--primary-soft); color: var(--primary); }
+        .tag-custom { background: var(--amber-soft); color: var(--amber); }
+        .tag-cloud { background: var(--accent-soft); color: var(--accent); }
+
+        .tool-header h3 { font-size: 21px; font-weight: 700; color: #0f172a; }
+        .tool-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; }
+
+        .demo-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: #334155;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .demo-btn:hover { background: var(--primary-soft); border-color: #c7d2fe; color: var(--primary); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--text);
+            background: #fafbfc;
+            transition: all 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35); }
+
+        .btn-copy {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-copy:hover { opacity: 0.9; }
+
+        .output-wrap {
+            margin-top: 22px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .output-bar {
+            background: #eef2f6;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .output-content {
+            padding: 18px;
+            white-space: pre-wrap;
+            font-size: 14px;
+            color: #1e293b;
+            min-height: 110px;
+            line-height: 1.75;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .resource-card {
+            display: block;
+            padding: 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text);
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+        .resource-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
+        }
+        .resource-card h4 { font-size: 15px; color: var(--primary); margin-bottom: 4px; }
+        .resource-card p { font-size: 12.5px; color: var(--text-muted); }
+
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 999;
+        }
+        #toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 860px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
+            .main { padding: 20px 16px; }
+            .tool-panel { padding: 20px; }
+            .hero { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">漢</div>
+            <div>
+                <h1>AI 華語備課工作台</h1>
+                <span>數位教學工具整合系統</span>
+            </div>
+        </div>
+
+        <div class="nav-label">基礎必備工具</div>
+        <button class="nav-btn active" onclick="switchTool('t1', this)">
+            <span class="left">📘 1. 生詞簡報提示詞</span>
+        </button>
+        <button class="nav-btn" onclick="switchTool('t2', this)">
+            <span class="left">🧩 2. 語法點簡報提示詞</span>
+        </button>
+        <button class="nav-btn" onclick="switchTool('t3', this)">
+            <span class="left">🎨 3. 生詞示意圖 / 影片</span>
+        </button>
+        <button class="nav-btn" onclick="switchTool('t4', this)">
+            <span class="left">📚 4. 教材等級與比對</span>
+        </button>
+        <button class="nav-btn" onclick="switchTool('t5', this)">
+            <span class="left">🗣️ 5. Information Gap</span>
+        </button>
+
+        <div class="nav-label">進階決勝（自創）</div>
+        <button class="nav-btn" onclick="switchTool('t6', this)">
+            <span class="left">✍️ 6. 漢字拆解記憶法</span>
+            <span class="pill pill-gold">自創</span>
+        </button>
+        <button class="nav-btn" onclick="switchTool('t7', this)">
+            <span class="left">🎯 7. 測驗誘答干擾項</span>
+            <span class="pill pill-gold">自創</span>
+        </button>
+        <button class="nav-btn" onclick="switchTool('t9', this)">
+            <span class="left">🧋 8. 台灣流行語／新梗</span>
+            <span class="pill pill-gold">自創</span>
+        </button>
+
+        <div class="nav-label">雲端部署應用</div>
+        <button class="nav-btn" onclick="switchTool('t8', this)">
+            <span class="left">🚀 9. Streamlit 雲端工具</span>
+            <span class="pill pill-teal">Live</span>
+        </button>
+
+        <div class="sidebar-footer">
+            💡 匿名競賽展示版<br>
+            支援一鍵填入範例與快速複製提示詞至 ChatGPT / Gemini / Gamma。
+        </div>
+    </aside>
+
+    <main class="main">
+        <section class="hero">
+            <div>
+                <h2>打造更高效的 AI 華語備課體驗</h2>
+                <p>專為華語教師設計的一站式備課系統，涵蓋生詞、語法、視覺化、教材分級、任務型活動、測驗命題與台灣時事流行語，全面減輕備課負擔。</p>
+            </div>
+            <a class="hero-btn" href="https://teaching-gbcp8gbarwxa5az7nmzbdz.streamlit.app/#e0cb6ac7" target="_blank" rel="noopener noreferrer">
+                開啟 Streamlit 雲端應用 ↗
+            </a>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #eef2ff; color: #4f46e5;">🛠️</div>
+                <div><strong>9 項工具</strong><span>完整整合備課流程</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fffbeb; color: #d97706;">✨</div>
+                <div><strong>3 項自創</strong><span>識字、出題與時事新梗</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #f0fdfa; color: #0d9488;">☁️</div>
+                <div><strong>雲端串接</strong><span>GitHub + Streamlit</span></div>
+            </div>
+        </section>
+
+        <!-- 工具 1 -->
+        <section id="t1" class="tool-panel active">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-core">基礎必備 01</span>
+                    <h3>生詞簡報製作提示詞產生器</h3>
+                    <p class="tool-desc">依據 TBCL / CEFR 分級標準，一鍵生成結構完整的教學簡報大綱指令。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo1()">✨ 一鍵填入範例</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>目標生詞（可用逗號分隔）</label>
+                    <input type="text" id="t1-words" placeholder="例如：打算、習慣、舒服">
+                </div>
+                <div class="form-group">
+                    <label>學習者程度（TBCL / CEFR）</label>
+                    <select id="t1-level">
+                        <option value="基礎級（TBCL 1–2 / CEFR A1–A2）">基礎級（TBCL 1–2 / A1–A2）</option>
+                        <option value="進階級（TBCL 3–4 / CEFR B1–B2）">進階級（TBCL 3–4 / B1–B2）</option>
+                        <option value="高階級（TBCL 5–7 / CEFR C1–C2）">高階級（TBCL 5–7 / C1–C2）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>簡報風格</label>
+                    <select id="t1-style">
+                        <option value="活潑生活化（適合青少年／一般成人班）">活潑生活化</option>
+                        <option value="專業商務風（適合職場華語）">專業商務風</option>
+                        <option value="簡潔極簡風（高辨識度、適合初學者）">簡潔極簡風</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT1()">產生簡報提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t1-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>適用於 Gamma / Gemini / ChatGPT</span></div>
+                <div id="t1-out" class="output-content">輸入資料後點擊「產生簡報提示詞」，結果將顯示於此...</div>
+            </div>
+        </section>
+
+        <!-- 工具 2 -->
+        <section id="t2" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-core">基礎必備 02</span>
+                    <h3>語法點簡報製作提示詞產生器</h3>
+                    <p class="tool-desc">自動規劃「情境導入→句型公式→偏誤提醒→控筆練習→自由輸出」五段式教學簡報。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo2()">✨ 一鍵填入範例</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>目標語法點</label>
+                    <input type="text" id="t2-grammar" placeholder="例如：除了……以外，還……">
+                </div>
+                <div class="form-group">
+                    <label>教學情境主題</label>
+                    <input type="text" id="t2-topic" placeholder="例如：點餐、旅遊規劃、職場溝通">
+                </div>
+                <div class="form-group">
+                    <label>學習者母語背景（偏誤分析用）</label>
+                    <select id="t2-l1">
+                        <option value="英語背景">英語背景</option>
+                        <option value="日語／韓語背景">日語／韓語背景</option>
+                        <option value="東南亞語背景（越／泰／印尼）">東南亞語背景</option>
+                        <option value="混合國籍班級">混合國籍班級</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT2()">產生語法簡報提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t2-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>含偏誤提醒與課堂練習</span></div>
+                <div id="t2-out" class="output-content">點擊「產生語法簡報提示詞」以查看內容...</div>
+            </div>
+        </section>
+
+        <!-- 工具 3 -->
+        <section id="t3" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-core">基礎必備 03</span>
+                    <h3>生詞示意表徵圖／影片提示詞產生器</h3>
+                    <p class="tool-desc">將抽象或動態華語詞彙轉化為中英雙語的 AI 繪圖或短影片腳本指令。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo3()">✨ 一鍵填入範例</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>欲視覺化的生詞或動作</label>
+                    <input type="text" id="t3-word" placeholder="例如：尷尬、排隊、打折">
+                </div>
+                <div class="form-group">
+                    <label>輸出類型</label>
+                    <select id="t3-type">
+                        <option value="教學插畫示意圖（Gemini / Midjourney 繪圖）">教學插畫示意圖（靜態）</option>
+                        <option value="10 秒情境短影片（Veo / Sora / Runway）">10 秒情境短影片（動態）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>視覺風格</label>
+                    <select id="t3-art">
+                        <option value="現代溫暖扁平插畫風（Flat Vector Illustration）">溫暖扁平插畫風</option>
+                        <option value="寫實台灣街景攝影感（Realistic Taiwanese Daily Life）">寫實台灣生活感</option>
+                        <option value="可愛療癒繪本風（Cute Storybook Style）">可愛繪本風</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT3()">產生視覺化提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t3-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>中英雙語 Prompt</span></div>
+                <div id="t3-out" class="output-content">點擊按鈕後將在此產生可直接複製的圖像／影片提示詞...</div>
+            </div>
+        </section>
+
+        <!-- 工具 4 -->
+        <section id="t4" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-core">基礎必備 04</span>
+                    <h3>教材比對資料庫與國教院等級連結</h3>
+                    <p class="tool-desc">快速連結官方華語語料庫，並內建免聯網的雙課文共同漢字與重複率分析。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo4()">✨ 一鍵填入範例</button>
+            </div>
+
+            <div class="resource-grid">
+                <a class="resource-card" href="https://coct.naer.edu.tw/" target="_blank" rel="noopener noreferrer">
+                    <h4>國教院 COCT 語料庫 ↗</h4>
+                    <p>臺灣華語文能力基準（TBCL）詞彙與漢字等級官方查詢系統。</p>
+                </a>
+                <a class="resource-card" href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener noreferrer">
+                    <h4>教育部重編國語辭典 ↗</h4>
+                    <p>查詢詞義、字音、例句與正確標準用法。</p>
+                </a>
+                <a class="resource-card" href="https://dict.mini.moe.edu.tw/" target="_blank" rel="noopener noreferrer">
+                    <h4>教育部國語小字典 ↗</h4>
+                    <p>釋義淺顯易懂，非常適合初級與兒童華語備課。</p>
+                </a>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>課文 A</label>
+                    <textarea id="t4-text1" rows="4" placeholder="貼上第一段課文..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>課文 B</label>
+                    <textarea id="t4-text2" rows="4" placeholder="貼上第二段課文..."></textarea>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT4()">執行文本重複度比對</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>分析結果</span><span>即時漢字交集統計</span></div>
+                <div id="t4-out" class="output-content">請輸入兩段課文後點擊「執行文本重複度比對」...</div>
+            </div>
+        </section>
+
+        <!-- 工具 5 -->
+        <section id="t5" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-core">基礎必備 05</span>
+                    <h3>Information Gap（資訊差）工作單產生器</h3>
+                    <p class="tool-desc">依據任務導向教學法（TBLT），自動設計 Student A / B 互補資訊表格指令。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo5()">✨ 一鍵填入範例</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>活動主題</label>
+                    <input type="text" id="t5-topic" placeholder="例如：高鐵時刻表、夜市價目表、租屋條件">
+                </div>
+                <div class="form-group">
+                    <label>指定必用句型</label>
+                    <input type="text" id="t5-pattern" placeholder="例如：請問……幾點發車？ / ……多少錢？">
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT5()">產生 A/B 工作單提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t5-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>含教師指導與雙人表格</span></div>
+                <div id="t5-out" class="output-content">點擊按鈕後將在此產生可直接貼給 AI 產出表格的指令...</div>
+            </div>
+        </section>
+
+        <!-- 工具 6 (自創 A) -->
+        <section id="t6" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-custom">進階自創 A</span>
+                    <h3>漢字部件拆解與記憶口訣產生器</h3>
+                    <p class="tool-desc">針對痛點：幫助非漢字文化圈學習者擺脫「畫圖式死背」，建立結構化識字記憶。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo6()">✨ 一鍵填入範例</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>欲教學的目標漢字</label>
+                    <input type="text" id="t6-chars" placeholder="例如：休、明、鮮、想">
+                </div>
+                <div class="form-group">
+                    <label>記憶法風格</label>
+                    <select id="t6-mode">
+                        <option value="畫面聯想故事（最適合視覺型學習者）">畫面聯想故事</option>
+                        <option value="簡短順口溜／口訣（好唸好記）">簡短順口溜／口訣</option>
+                        <option value="形聲字音義分析（適合中高階學習者）">形聲字音義分析</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT6()">產生拆解與口訣提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t6-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>部件拆解＋部首義＋易錯筆順</span></div>
+                <div id="t6-out" class="output-content">點擊按鈕後將在此產生漢字教學拆解提示詞...</div>
+            </div>
+        </section>
+
+        <!-- 工具 7 (自創 B) -->
+        <section id="t7" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-custom">進階自創 B</span>
+                    <h3>情境對話與選擇題干擾項產生器</h3>
+                    <p class="tool-desc">針對痛點：大幅縮短老師出測驗卷時設計「合理且具誘答力的錯誤選項（Distractors）」的時間。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo7()">✨ 一鍵填入範例</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>測驗目標詞彙／語法</label>
+                    <input type="text" id="t7-target" placeholder="例如：本來……後來…… / 方便">
+                </div>
+                <div class="form-group">
+                    <label>題數需求</label>
+                    <select id="t7-count">
+                        <option value="3">3 題</option>
+                        <option value="5" selected>5 題</option>
+                        <option value="10">10 題</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT7()">產生出題提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t7-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>附解答與誘答項解析</span></div>
+                <div id="t7-out" class="output-content">點擊按鈕後將在此產生 TOCFL 風格測驗命題提示詞...</div>
+            </div>
+        </section>
+
+        <!-- 工具 9 (自創 C)：台灣流行語與時事梗教學轉換器 -->
+        <section id="t9" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-custom">進階自創 C</span>
+                    <h3>台灣獨有流行語與時事梗教學器</h3>
+                    <p class="tool-desc">解決痛點：外籍生「每個字都懂，卻聽不懂台灣人的梗」。一鍵轉化網路流行語、諧音梗與潛台詞為課堂教材。</p>
+                </div>
+                <button class="demo-btn" onclick="fillDemo9()">✨ 一鍵填入範例</button>
+            </div>
+
+            <div style="margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">熱門快捷測試：</span>
+                <button class="demo-btn" style="padding: 4px 10px; font-size: 12px;" onclick="setSlang('超派')">超派</button>
+                <button class="demo-btn" style="padding: 4px 10px; font-size: 12px;" onclick="setSlang('有料')">有料</button>
+                <button class="demo-btn" style="padding: 4px 10px; font-size: 12px;" onclick="setSlang('破防')">破防</button>
+                <button class="demo-btn" style="padding: 4px 10px; font-size: 12px;" onclick="setSlang('社死')">社死</button>
+                <button class="demo-btn" style="padding: 4px 10px; font-size: 12px;" onclick="setSlang('情緒價值')">情緒價值</button>
+                <button class="demo-btn" style="padding: 4px 10px; font-size: 12px;" onclick="setSlang('笑死')">笑死</button>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>台灣流行語／時事梗／台式口語</label>
+                    <input type="text" id="t9-slang" placeholder="例如：有料、超派、破防、我真的會謝">
+                </div>
+                <div class="form-group">
+                    <label>目標學習者程度</label>
+                    <select id="t9-level">
+                        <option value="基礎級（TBCL 1–2 / A1–A2，請用極簡華語＋英文輔助）">基礎級（A1–A2，英文輔助）</option>
+                        <option value="進階級（TBCL 3–4 / B1–B2，生活化對話為主）" selected>進階級（B1–B2）</option>
+                        <option value="高階級（TBCL 5–7 / C1–C2，深入文化與語用）">高階級（C1–C2）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>教學重點偏好</label>
+                    <select id="t9-focus">
+                        <option value="日常生活聊天與台灣人潛台詞">日常生活與潛台詞</option>
+                        <option value="語氣禮貌度與場合禁忌（防踩雷）">場合禁忌與防踩雷</option>
+                        <option value="社群媒體（Threads / IG）留言互動">社群媒體互動用語</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="genT9()">產生流行語教學提示詞</button>
+                <button class="btn-copy" onclick="copyOutput('t9-out')">複製提示詞</button>
+            </div>
+            <div class="output-wrap">
+                <div class="output-bar"><span>生成結果</span><span>含文化對照、情境對話與防踩雷提醒</span></div>
+                <div id="t9-out" class="output-content">點擊上方熱門快捷按鈕或自行輸入台灣流行語，再按「產生流行語教學提示詞」...</div>
+            </div>
+        </section>
+
+        <!-- 工具 8 (Streamlit 雲端) -->
+        <section id="t8" class="tool-panel">
+            <div class="tool-header">
+                <div>
+                    <span class="tool-tag tag-cloud">雲端部署整合</span>
+                    <h3>Streamlit Cloud 互動應用程式</h3>
+                    <p class="tool-desc">獨立部署於雲端的 Python 華語備課工具，支援進階資料處理與動態互動介面。</p>
+                </div>
+            </div>
+            <div style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 16px; padding: 24px; text-align: center;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🚀</div>
+                <h4 style="font-size: 18px; color: #115e59; margin-bottom: 8px;">準備好開啟雲端應用程式了嗎？</h4>
+                <p style="font-size: 13.5px; color: #0f766e; max-width: 500px; margin: 0 auto 20px;">
+                    點擊下方按鈕將在新分頁開啟 Streamlit Cloud 部署的工具。若免費版應用因閒置進入休眠，點擊頁面上的「Yes, get this app back up!」並稍候約 30 秒即可喚醒。
+                </p>
+                <a class="btn-primary" style="display: inline-block; text-decoration: none; background: linear-gradient(135deg, #0d9488, #14b8a6);" href="https://teaching-gbcp8gbarwxa5az7nmzbdz.streamlit.app/#e0cb6ac7" target="_blank" rel="noopener noreferrer">
+                    前往 Streamlit 應用程式 ↗
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast">✅ 已複製到剪貼簿！</div>
+
+    <script>
+        function switchTool(id, btn) {
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function copyOutput(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ 已複製到剪貼簿，可直接貼給 AI 使用！');
+            });
+        }
+
+        function fillDemo1() {
+            document.getElementById('t1-words').value = '打算、習慣、舒服、順便';
+            genT1();
+            showToast('✨ 已帶入範例並生成提示詞');
+        }
+        function fillDemo2() {
+            document.getElementById('t2-grammar').value = '除了……以外，還……';
+            document.getElementById('t2-topic').value = '在夜市點餐與推薦美食';
+            genT2();
+            showToast('✨ 已帶入範例並生成提示詞');
+        }
+        function fillDemo3() {
+            document.getElementById('t3-word').value = '排隊買珍珠奶茶';
+            genT3();
+            showToast('✨ 已帶入範例並生成提示詞');
+        }
+        function fillDemo4() {
+            document.getElementById('t4-text1').value = '今天天氣很好，我跟朋友打算去公園散步，順便買一杯咖啡。';
+            document.getElementById('t4-text2').value = '昨天天氣不太好，但是我還是去公園運動，然後喝了一杯熱咖啡。';
+            genT4();
+            showToast('✨ 已帶入範例課文並完成比對');
+        }
+        function fillDemo5() {
+            document.getElementById('t5-topic').value = '台北往返高雄高鐵時刻與票價表';
+            document.getElementById('t5-pattern').value = '請問第＿＿班車幾點發車？票價多少錢？';
+            genT5();
+            showToast('✨ 已帶入範例並生成工作單指令');
+        }
+        function fillDemo6() {
+            document.getElementById('t6-chars').value = '休、明、鮮、想';
+            genT6();
+            showToast('✨ 已帶入範例漢字並生成拆解指令');
+        }
+        function fillDemo7() {
+            document.getElementById('t7-target').value = '本來……後來……';
+            genT7();
+            showToast('✨ 已帶入範例並生成測驗指令');
+        }
+        function setSlang(word) {
+            document.getElementById('t9-slang').value = word;
+            genT9();
+            showToast(`✨ 已帶入流行語「${word}」`);
+        }
+        function fillDemo9() {
+            document.getElementById('t9-slang').value = '有料';
+            genT9();
+            showToast('✨ 已帶入範例並生成流行語教學指令');
+        }
+
+        function genT1() {
+            const words = document.getElementById('t1-words').value.trim() || '打算、習慣、舒服';
+            const level = document.getElementById('t1-level').value;
+            const style = document.getElementById('t1-style').value;
+            document.getElementById('t1-out').innerText =
+`你是一位經驗豐富的華語教師與簡報視覺設計師。
+請為程度為「${level}」的外籍學習者，製作以下生詞的教學簡報大綱，整體視覺風格設定為「${style}」：
+
+【目標生詞】：${words}
+
+每個生詞請固定規劃為 1 頁投影片，並包含：
+1. 生詞呈現（正體字＋漢語拼音＋詞性）
+2. 簡易英文翻譯（Concise Meaning）
+3. 2 句符合學習者程度的生活化例句（附漢語拼音）
+4. 常見搭配詞（Collocations，2～3 組）
+5. 1 個引導學生立即開口造句的互動提問（Interaction Prompt）
+6. 建議的插圖畫面描述（方便我直接配圖）`;
+        }
+
+        function genT2() {
+            const g = document.getElementById('t2-grammar').value.trim() || '除了……以外，還……';
+            const t = document.getElementById('t2-topic').value.trim() || '日常生活';
+            const l1 = document.getElementById('t2-l1').value;
+            document.getElementById('t2-out').innerText =
+`你是一位專精於華語語法教學的資深教師。
+請針對語法點「${g}」設計一份 5 頁結構的教學簡報大綱。
+- 情境主題：${t}
+- 目標學生背景：${l1}
+
+請依序輸出以下 5 頁內容：
+• 第 1 頁｜情境導入：撰寫一段 4～6 句的自然對話帶出本語法。
+• 第 2 頁｜句型公式：以清晰排版呈現肯定、否定與疑問結構。
+• 第 3 頁｜偏誤提醒：針對「${l1}」學習者列出 2 個最常犯的錯誤例句並說明修正方式。
+• 第 4 頁｜控筆練習：提供 3 題句型替換或重組練習題。
+• 第 5 頁｜自由輸出：設計一個雙人對話任務，讓學生自然運用該語法。`;
+        }
+
+        function genT3() {
+            const w = document.getElementById('t3-word').value.trim() || '排隊';
+            const type = document.getElementById('t3-type').value;
+            const art = document.getElementById('t3-art').value;
+            document.getElementById('t3-out').innerText =
+`請幫我針對華語生詞／動作「${w}」，設計用於「${type}」的詳細提示詞（Prompt）：
+
+要求：
+1. 視覺風格：${art}。
+2. 畫面必須高度直觀，即使不加任何文字說明，也能讓外籍學生一眼看懂詞義。
+3. 背景乾淨、主體明確、表情與肢體語言生動。
+4. 請同時提供：
+   - 【中文畫面情境描述】
+   - 【英文 AI 生成 Prompt】（可直接貼到繪圖或影片工具使用）`;
+        }
+
+        function genT4() {
+            const t1 = document.getElementById('t4-text1').value;
+            const t2 = document.getElementById('t4-text2').value;
+            if (!t1.trim() || !t2.trim()) {
+                document.getElementById('t4-out').innerText = '請先在上方輸入課文 A 與課文 B 再執行比對。';
+                return;
+            }
+            const set1 = new Set(t1.replace(/[^\u4e00-\u9fa5]/g, '').split(''));
+            const set2 = new Set(t2.replace(/[^\u4e00-\u9fa5]/g, '').split(''));
+            const common = [...set1].filter(ch => set2.has(ch));
+            const union = new Set([...set1, ...set2]);
+            const ratio = union.size ? ((common.length / union.size) * 100).toFixed(1) : 0;
+
+            document.getElementById('t4-out').innerText =
+`【文本漢字交集分析報告】
+• 課文 A 不重複漢字數：${set1.size} 字
+• 課文 B 不重複漢字數：${set2.size} 字
+• 兩段課文共同漢字數：${common.length} 字
+• 漢字重疊率（Jaccard 相似度）：${ratio}%
+
+【共同出現的漢字清單】：
+${common.length ? common.join('、') : '（無共同漢字）'}`;
+        }
+
+        function genT5() {
+            const topic = document.getElementById('t5-topic').value.trim() || '火車時刻表';
+            const pattern = document.getElementById('t5-pattern').value.trim() || '請問……幾點發車？';
+            document.getElementById('t5-out').innerText =
+`你是一位任務導向教學法（TBLT）專家。
+請設計一份可直接印發使用的雙人「Information Gap（資訊差）」課堂活動工作單。
+
+【活動主題】：${topic}
+【必用句型】：${pattern}
+
+請完整輸出：
+1. 教師活動指導（建議時間、分組方式、進行步驟）。
+2. Student A 工作單（Markdown 表格，挖空約一半的資訊）。
+3. Student B 工作單（Markdown 表格，與 A 互補的資訊挖空）。
+4. 任務完成後的核對解答表。`;
+        }
+
+        function genT6() {
+            const chars = document.getElementById('t6-chars').value.trim() || '休、明';
+            const mode = document.getElementById('t6-mode').value;
+            document.getElementById('t6-out').innerText =
+`你是一位專精於漢字教學的華語教師。
+請針對以下目標漢字進行「部件拆解」，並採用「${mode}」的風格編寫記憶輔助內容：
+
+【目標漢字】：${chars}
+
+每個漢字請依序呈現：
+1. 部件拆解（例如：左邊是＿＿，右邊是＿＿）
+2. 部首與其代表的意義範疇
+3. 記憶口訣／聯想故事（簡單、生動、無文化門檻）
+4. 筆順與字形結構最容易出錯的提醒`;
+        }
+
+        function genT7() {
+            const target = document.getElementById('t7-target').value.trim() || '本來……後來……';
+            const count = document.getElementById('t7-count').value;
+            document.getElementById('t7-out').innerText =
+`你是一位熟悉 TOCFL 題型規範的華語測驗命題專家。
+請針對目標語言點「${target}」撰寫 ${count} 題情境對話四選一選擇題。
+
+命題要求：
+1. 題幹需為貼近台灣生活的簡短對話（A 與 B 問答）。
+2. 每題提供 4 個選項（A, B, C, D），包含 1 個唯一正確答案與 3 個具備誘答力的合理干擾項（Distractors）。
+3. 在所有題目結束後，附上「標準答案與干擾項解析」（逐一說明另外三個選項為什麼不合適，方便老師課堂檢討）。`;
+        }
+
+        function genT9() {
+            const slang = document.getElementById('t9-slang').value.trim() || '有料';
+            const level = document.getElementById('t9-level').value;
+            const focus = document.getElementById('t9-focus').value;
+            document.getElementById('t9-out').innerText =
+`你是一位熟悉台灣社群文化與當代口語的專業華語教師。
+請為程度為「${level}」的外籍學習者，設計台灣流行語／時事梗「${slang}」的課堂教學內容，教學重點著重於「${focus}」：
+
+請依序產出以下 5 個部分：
+1. 【字面意思 vs. 實際意思】：用學生聽得懂的華語＋簡短英文解釋，打破字面誤解。
+2. 【語氣與來源拆解】：說明這個詞帶有的情緒（稱讚、吐槽、無奈、自嘲等）與台灣常見的諧音／時事背景。
+3. 【防踩雷提醒】：明確告訴學生「什麼場合可以說、對誰說會失禮」（例如朋友 vs. 教授／主管）。
+4. 【台灣日常真實對話】：撰寫 2 組自然生活化短對話（附漢語拼音或語氣提示）。
+5. 【課堂互動任務】：設計一個 3 分鐘的兩人角色扮演或造句小挑戰，讓學生馬上能玩起來。`;
+        }
+    </script>
+</body>
+</html>
